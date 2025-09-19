@@ -1,0 +1,537 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff6b6b, #ff8e8e, #ffa8a8, #ffc9c9);
+    background-size: 400% 400%;
+    animation: gradientShift 8s ease infinite;
+    min-height: 100vh;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* พื้นหลังเอฟเฟกต์ */
+.background-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.floating-hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff69b4;
+    transform: rotate(45deg);
+    animation: floatUp 6s infinite linear;
+    opacity: 0.7;
+}
+
+.heart:before,
+.heart:after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff69b4;
+    border-radius: 50%;
+}
+
+.heart:before {
+    top: -10px;
+    left: 0;
+}
+
+.heart:after {
+    top: 0;
+    left: -10px;
+}
+
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 20%; animation-delay: 1s; }
+.heart:nth-child(3) { left: 35%; animation-delay: 2s; }
+.heart:nth-child(4) { left: 50%; animation-delay: 3s; }
+.heart:nth-child(5) { left: 65%; animation-delay: 4s; }
+.heart:nth-child(6) { left: 80%; animation-delay: 5s; }
+.heart:nth-child(7) { left: 90%; animation-delay: 1.5s; }
+.heart:nth-child(8) { left: 15%; animation-delay: 2.5s; }
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.7;
+    }
+    90% {
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(-100px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* การ์ดหลัก */
+.main-content {
+    position: relative;
+    z-index: 10;
+}
+
+.birthday-card {
+    perspective: 1000px;
+    width: 420px;
+    height: 580px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.birthday-card:hover .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.card-front {
+    background: linear-gradient(135deg, #fff, #f8f9fa);
+    color: #333;
+}
+
+.card-back {
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    color: #fff;
+    transform: rotateY(180deg);
+}
+
+/* เค้ก */
+.cake-container {
+    margin-bottom: 20px;
+}
+
+.cake {
+    position: relative;
+    width: 120px;
+    height: 100px;
+    margin: 0 auto;
+}
+
+.cake-layer {
+    position: absolute;
+    border-radius: 50% 50% 0 0;
+    animation: bounce 2s infinite;
+}
+
+.layer1 {
+    width: 100px;
+    height: 30px;
+    background: linear-gradient(45deg, #8B4513, #A0522D);
+    bottom: 0;
+    left: 10px;
+    animation-delay: 0s;
+}
+
+.layer2 {
+    width: 80px;
+    height: 25px;
+    background: linear-gradient(45deg, #DEB887, #F4A460);
+    bottom: 25px;
+    left: 20px;
+    animation-delay: 0.3s;
+}
+
+.layer3 {
+    width: 60px;
+    height: 20px;
+    background: linear-gradient(45deg, #FFB6C1, #FFC0CB);
+    bottom: 45px;
+    left: 30px;
+    animation-delay: 0.6s;
+}
+
+.candles {
+    position: absolute;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.candle {
+    position: absolute;
+    width: 4px;
+    height: 15px;
+    background: #fff;
+    border-radius: 2px;
+}
+
+.candle:nth-child(1) { left: -15px; }
+.candle:nth-child(2) { left: -5px; }
+.candle:nth-child(3) { left: 5px; }
+
+.flame {
+    position: absolute;
+    width: 6px;
+    height: 8px;
+    background: #ff6b6b;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 1s infinite alternate;
+}
+
+.flame:nth-child(4) { left: -14px; top: -8px; }
+.flame:nth-child(5) { left: -4px; top: -8px; }
+.flame:nth-child(6) { left: 6px; top: -8px; }
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes flicker {
+    0% { transform: scale(1) rotate(-2deg); }
+    100% { transform: scale(1.1) rotate(2deg); }
+}
+
+/* ข้อความ */
+.birthday-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow 3s ease-in-out infinite;
+}
+
+.birthday-subtitle {
+    font-size: 1rem;
+    color: #666;
+    animation: pulse 2s infinite;
+}
+
+@keyframes rainbow {
+    0%, 100% { filter: hue-rotate(0deg); }
+    50% { filter: hue-rotate(180deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ประกายไฟ */
+.sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: sparkle 2s infinite;
+}
+
+.sparkle:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 30%; right: 15%; animation-delay: 0.5s; }
+.sparkle:nth-child(3) { bottom: 40%; left: 20%; animation-delay: 1s; }
+.sparkle:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 1.5s; }
+
+@keyframes sparkle {
+    0%, 100% { 
+        opacity: 0; 
+        transform: scale(0) rotate(0deg); 
+    }
+    50% { 
+        opacity: 1; 
+        transform: scale(1) rotate(180deg); 
+    }
+}
+
+/* รูปเด็กผู้หญิงสวย */
+.girl-image-container {
+    position: relative;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.girl-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: imageFloat 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+    z-index: 2;
+    position: relative;
+}
+
+.girl-image:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+}
+
+.image-frame {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4) border-box;
+    animation: frameRotate 4s linear infinite;
+    z-index: 1;
+}
+
+.image-frame::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    border-radius: 50%;
+    z-index: -1;
+    animation: frameGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes imageFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+@keyframes frameRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes frameGlow {
+    0% {
+        box-shadow: 0 0 20px rgba(255, 107, 107, 0.5);
+    }
+    100% {
+        box-shadow: 0 0 30px rgba(78, 205, 196, 0.8);
+    }
+}
+
+/* สติ๊กเกอร์ตกแต่ง */
+.sticker-container {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 5;
+}
+
+.sticker-image {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    animation: stickerFloat 3s ease-in-out infinite;
+    transition: all 0.3s ease;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.sticker-image:hover {
+    transform: scale(1.2) rotate(10deg);
+    filter: drop-shadow(4px 4px 8px rgba(0, 0, 0, 0.4));
+}
+
+@keyframes stickerFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+/* ข้อความหลังการ์ด */
+.message-container {
+    text-align: center;
+    max-width: 300px;
+}
+
+.message-title {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.message-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+.signature {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.heart-emoji {
+    font-size: 2rem;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+/* ลูกโป่ง */
+.balloons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.balloon {
+    position: absolute;
+    font-size: 2rem;
+    animation: balloonFloat 3s infinite ease-in-out;
+}
+
+.balloon1 { top: 10%; left: 10%; animation-delay: 0s; }
+.balloon2 { top: 20%; right: 15%; animation-delay: 0.8s; }
+.balloon3 { bottom: 30%; left: 15%; animation-delay: 1.6s; }
+.balloon4 { bottom: 20%; right: 10%; animation-delay: 2.4s; }
+
+@keyframes balloonFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* ปุ่มพิเศษ */
+.special-buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.music-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    background: linear-gradient(45deg, #4ecdc4, #44a08d);
+    color: white;
+}
+
+.music-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .birthday-card {
+        width: 340px;
+        height: 480px;
+    }
+    
+    .birthday-title {
+        font-size: 2rem;
+    }
+    
+    .message-title {
+        font-size: 1.5rem;
+    }
+    
+    .girl-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .image-frame {
+        width: 120px;
+        height: 120px;
+    }
+    
+    .sticker-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .sticker-container {
+        top: 15px;
+        right: 15px;
+    }
+    
+    .special-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+}
